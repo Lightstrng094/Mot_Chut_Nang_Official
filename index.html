@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Một Chút Nắng – Gây Quỹ Thiện Nguyện</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Nunito:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --sun: #F5A623;
+      --sun-light: #FFF3D6;
+      --sun-pale: #FFFBF0;
+      --gold: #E8870A;
+      --warm: #FDE68A;
+      --petal: #F9C74F;
+      --green: #3D7A56;
+      --green-light: #E8F5EE;
+      --text-dark: #2C1810;
+      --text-mid: #5C3D25;
+      --text-muted: #9B7153;
+      --white: #FFFDF7;
+      --radius: 20px;
+      --radius-sm: 12px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--sun-pale);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ─────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #FFF8E7 0%, #FDE68A 40%, #F5A623 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem 1.5rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.55) 0%, transparent 50%),
+        radial-gradient(circle at 85% 75%, rgba(255, 200, 50, 0.35) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    /* floating petals */
+    .petal {
+      position: absolute;
+      border-radius: 50% 10% 50% 10%;
+      opacity: 0.35;
+      animation: floatPetal linear infinite;
+    }
+
+    @keyframes floatPetal {
+      0% {
+        transform: translateY(110vh) rotate(0deg);
+      }
+
+      100% {
+        transform: translateY(-10vh) rotate(360deg);
+      }
+    }
+
+    .sun-circle {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #FFE680, #F5A623 60%, #E07B00);
+      box-shadow: 0 0 60px rgba(245, 166, 35, 0.6), 0 0 120px rgba(245, 166, 35, 0.25);
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 1;
+      animation: pulse 4s ease-in-out infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 72px;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 60px rgba(245, 166, 35, 0.6), 0 0 120px rgba(245, 166, 35, 0.25);
+        transform: scale(1);
+      }
+
+      50% {
+        box-shadow: 0 0 80px rgba(245, 166, 35, 0.8), 0 0 160px rgba(245, 166, 35, 0.35);
+        transform: scale(1.04);
+      }
+    }
+
+    .hero-badge {
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(255, 255, 255, 0.8);
+      border-radius: 100px;
+      padding: 0.4rem 1.2rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 9vw, 6.5rem);
+      font-weight: 900;
+      color: var(--text-dark);
+      line-height: 1.05;
+      position: relative;
+      z-index: 1;
+      text-shadow: 2px 4px 16px rgba(180, 80, 0, 0.12);
+    }
+
+    .hero h1 span {
+      color: #C45E00;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: var(--text-mid);
+      margin-top: 1rem;
+      max-width: 520px;
+      line-height: 1.7;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-quote {
+      margin-top: 2rem;
+      max-width: 480px;
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(6px);
+      border-left: 4px solid var(--gold);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 1rem 1.4rem;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--text-mid);
+      line-height: 1.7;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      margin-top: 2.5rem;
+      padding: 1rem 2.5rem;
+      background: var(--text-dark);
+      color: #FFF8E7;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      border-radius: 100px;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      position: relative;
+      z-index: 1;
+      transition: background 0.25s, transform 0.2s;
+      box-shadow: 0 8px 28px rgba(44, 24, 16, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: #C45E00;
+      transform: translateY(-2px);
+    }
+
+    /* ── TICKER ───────────────────────────── */
+    .ticker {
+      background: var(--text-dark);
+      color: var(--warm);
+      padding: 0.85rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .ticker-inner {
+      display: inline-flex;
+      gap: 3rem;
+      animation: ticker 28s linear infinite;
+    }
+
+    @keyframes ticker {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .ticker-item {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .ticker-dot {
+      color: var(--sun);
+    }
+
+    /* ── SECTION COMMON ───────────────────── */
+    section {
+      padding: 5rem 1.5rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-body {
+      font-size: 1.05rem;
+      color: var(--text-mid);
+      line-height: 1.85;
+      max-width: 640px;
+    }
+
+    /* ── ABOUT ────────────────────────────── */
+    .about {
+      background: var(--white);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-card-main {
+      background: linear-gradient(135deg, #FFF8E7, #FDE68A);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      border: 1.5px solid rgba(245, 166, 35, 0.25);
+    }
+
+    .about-card-main .big-emoji {
+      font-size: 5rem;
+      margin-bottom: 1rem;
+    }
+
+    .about-card-main h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .about-card-main p {
+      font-size: 0.9rem;
+      color: var(--text-mid);
+      line-height: 1.7;
+    }
+
+    .about-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 2rem;
+    }
+
+    .pill {
+      padding: 0.45rem 1rem;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .pill-sun {
+      background: var(--sun-light);
+      color: var(--gold);
+    }
+
+    .pill-green {
+      background: var(--green-light);
+      color: var(--green);
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .stat-card {
+      flex: 1;
+      background: var(--sun-light);
+      border-radius: var(--radius-sm);
+      padding: 1.2rem;
+      text-align: center;
+    }
+
+    .stat-card .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .stat-card .lbl {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 0.2rem;
+    }
+
+    /* ── MENU ─────────────────────────────── */
+    .menu {
+      background: var(--sun-pale);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .menu-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 2rem 1.75rem;
+      border: 1.5px solid rgba(245, 166, 35, 0.2);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s, box-shadow 0.22s;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 48px rgba(44, 24, 16, 0.1);
+    }
+
+    .menu-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--sun), var(--petal));
+    }
+
+    .menu-tag {
+      display: inline-block;
+      padding: 0.3rem 0.9rem;
+      background: var(--sun-light);
+      color: var(--gold);
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .menu-emoji {
+      font-size: 2.8rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .menu-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      color: var(--text-dark);
+    }
+
+    .menu-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 1.2rem;
+    }
+
+    .menu-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+    }
+
+    .price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .btn-order {
+      padding: 0.55rem 1.2rem;
+      border-radius: 100px;
+      background: var(--text-dark);
+      color: #FFF8E7;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-order:hover {
+      background: var(--gold);
+    }
+
+    /* ── MISSION ──────────────────────────── */
+    .mission {
+      background: var(--text-dark);
+      color: var(--warm);
+    }
+
+    .mission .section-label {
+      color: var(--petal);
+    }
+
+    .mission .section-title {
+      color: #FFF8E7;
+    }
+
+    .mission-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .mission-item {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(253, 230, 138, 0.2);
+      border-radius: var(--radius);
+      padding: 2rem;
+    }
+
+    .mission-item .icon {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .mission-item h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #FFF8E7;
+      margin-bottom: 0.5rem;
+    }
+
+    .mission-item p {
+      font-size: 0.88rem;
+      color: rgba(255, 248, 231, 0.65);
+      line-height: 1.65;
+    }
+
+    .mission-quote {
+      margin-top: 3.5rem;
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      font-style: italic;
+      color: var(--petal);
+      max-width: 620px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.7;
+    }
+
+    /* ── CONTACT ──────────────────────────── */
+    .contact {
+      background: var(--white);
+    }
+
+    .contact-box {
+      background: linear-gradient(135deg, #FFF8E7 0%, #FDE68A 100%);
+      border-radius: var(--radius);
+      padding: 3.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      border: 1.5px solid rgba(245, 166, 35, 0.3);
+    }
+
+    .contact-box .section-title {
+      margin-bottom: 1rem;
+    }
+
+    .contact-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .contact-info-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: rgba(255, 255, 255, 0.65);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.25rem;
+      backdrop-filter: blur(4px);
+    }
+
+    .contact-icon {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .contact-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .contact-val {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-top: 0.1rem;
+    }
+
+    .contact-val a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .contact-val a:hover {
+      color: var(--gold);
+    }
+
+    .contact-cta {
+      text-align: center;
+    }
+
+    .contact-cta .big-emoji {
+      font-size: 5rem;
+    }
+
+    .contact-cta p {
+      font-size: 1rem;
+      color: var(--text-mid);
+      line-height: 1.7;
+      margin-top: 1rem;
+    }
+
+    /* ── FOOTER ───────────────────────────── */
+    footer {
+      background: var(--text-dark);
+      color: rgba(255, 248, 231, 0.5);
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      font-size: 0.85rem;
+      line-height: 1.9;
+    }
+
+    footer strong {
+      color: var(--warm);
+    }
+
+    /* ── BACK TO TOP ──────────────────────── */
+    .back-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--white);
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(44, 24, 16, 0.2);
+      transition: transform 0.2s;
+      z-index: 99;
+    }
+
+    .back-top:hover {
+      transform: translateY(-4px);
+    }
+
+    /* ── RESPONSIVE ───────────────────────── */
+    @media (max-width: 768px) {
+
+      .about-grid,
+      .contact-box,
+      .mission-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .stats-row {
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .contact-box {
+        padding: 2rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Floating petals -->
+  <div class="petal"
+    style="width:28px;height:28px;background:#F5A623;left:8%;animation-duration:18s;animation-delay:-4s;"></div>
+  <div class="petal"
+    style="width:18px;height:18px;background:#FDE68A;left:22%;animation-duration:24s;animation-delay:-9s;"></div>
+  <div class="petal"
+    style="width:22px;height:22px;background:#F9C74F;left:65%;animation-duration:20s;animation-delay:-2s;"></div>
+  <div class="petal"
+    style="width:14px;height:14px;background:#FFE680;left:80%;animation-duration:16s;animation-delay:-14s;"></div>
+  <div class="petal"
+    style="width:32px;height:32px;background:#F5A623;left:44%;animation-duration:22s;animation-delay:-7s;"></div>
+
+  <!-- ───── HERO ───── -->
+  <section class="hero">
+    <span class="hero-badge">🌼 FPT University HCM · Software Engineering</span>
+    <div class="sun-circle">☀️</div>
+    <h1>Một Chút<br /><span>Nắng</span></h1>
+    <p class="hero-sub">Góp nắng yêu thương – Lan toả hy vọng đến những mảnh đời còn nhiều khó khăn</p>
+    <blockquote class="hero-quote">
+      "Mỗi món hàng bạn mua không chỉ là một món ăn, mà còn là một phần yêu thương
+      được gửi đến những trái tim bé nhỏ đang cần sự quan tâm."
+    </blockquote>
+    <a href="#menu" class="btn-primary">✨ Khám phá menu</a>
+  </section>
+
+  <!-- ───── TICKER ───── -->
+  <div class="ticker">
+    <div class="ticker-inner" aria-hidden="true">
+      <span class="ticker-item">☀️ Nguyên liệu tươi ngon</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">💛 Sạch sẽ &amp; An toàn</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">🌻 Gây quỹ thiện nguyện</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">❤️ Hỗ trợ Trường Khuyết Tật Thanh Tâm</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">✨ Mỗi món là một tia nắng</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">🍀 FPT University HCM</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">☀️ Nguyên liệu tươi ngon</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">💛 Sạch sẽ &amp; An toàn</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">🌻 Gây quỹ thiện nguyện</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">❤️ Hỗ trợ Trường Khuyết Tật Thanh Tâm</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">✨ Mỗi món là một tia nắng</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">🍀 FPT University HCM</span><span class="ticker-dot">✦</span>
+    </div>
+  </div>
+
+  <!-- ───── ABOUT ───── -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <p class="section-label">Về dự án</p>
+          <h2 class="section-title">Một dự án bán hàng đầy <em>ý nghĩa</em></h2>
+          <p class="section-body">
+            <strong>Một Chút Nắng</strong> là dự án bán hàng gây quỹ thiện nguyện được thực hiện bởi nhóm sinh viên
+            ngành <strong>Software Engineering – Đại học FPT TP.HCM.</strong>
+          </p>
+          <p class="section-body" style="margin-top:1rem;">
+            Thông qua hoạt động bán đồ ăn, thức uống và truyền thông trên mạng xã hội, dự án hướng đến việc
+            <strong>gây quỹ hỗ trợ Trường Khuyết Tật Thanh Tâm</strong> và tổ chức buổi giao lưu ý nghĩa
+            cùng các em nhỏ tại trường.
+          </p>
+          <div class="about-pills">
+            <span class="pill pill-sun">🎓 FPT University HCM</span>
+            <span class="pill pill-green">💻 Software Engineering</span>
+            <span class="pill pill-sun">🤝 Thiện nguyện</span>
+            <span class="pill pill-green">🏫 Trường Khuyết Tật Thanh Tâm</span>
+          </div>
+          <div class="stats-row">
+            <div class="stat-card">
+              <div class="num">6</div>
+              <div class="lbl">Món ăn &amp; thức uống</div>
+            </div>
+            <div class="stat-card">
+              <div class="num">100%</div>
+              <div class="lbl">Lợi nhuận gây quỹ</div>
+            </div>
+            <div class="stat-card">
+              <div class="num">💛</div>
+              <div class="lbl">Tình nguyện từ trái tim</div>
+            </div>
+          </div>
+        </div>
+        <div class="about-visual">
+          <div class="about-card-main">
+            <div class="big-emoji">🏫</div>
+            <h3>Trường Khuyết Tật Thanh Tâm</h3>
+            <p>
+              Nơi những em nhỏ có hoàn cảnh đặc biệt đang từng ngày nỗ lực vượt qua thử thách để
+              hoà nhập và phát triển. Mỗi đồng quỹ chúng ta góp, là một tia nắng ấm gửi đến các em.
+            </p>
+            <div style="margin-top:1.5rem; display:flex; gap:0.6rem; flex-wrap:wrap;">
+              <span class="pill pill-sun">🌱 Yêu thương</span>
+              <span class="pill pill-green">✨ Sẻ chia</span>
+              <span class="pill pill-sun">☀️ Hy vọng</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───── MENU ───── -->
+  <section class="menu" id="menu">
+    <div class="container">
+      <p class="section-label">Thực đơn</p>
+      <h2 class="section-title">Menu của chúng mình 🍽️</h2>
+      <p class="section-body">Mỗi món được làm từ nguyên liệu tươi ngon, sạch sẽ và đầy yêu thương.</p>
+
+      <div class="menu-grid">
+
+        <div class="menu-card">
+          <span class="menu-tag">Giòn rụm</span>
+          <div class="menu-emoji">🥟</div>
+          <h3>Mandu Chiên</h3>
+          <p>Nhân đầy đặn, chiên giòn thơm ngon, không thể cưỡng lại.</p>
+          <div class="menu-footer">
+            <span class="price">20.000đ <small style="font-size:0.7rem;color:var(--text-muted);font-family:Nunito">/ 2
+                cái</small></span>
+            <a href="https://zalo.me/0822202448" target="_blank" class="btn-order">🛒 Đặt ngay</a>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <span class="menu-tag">Mát lạnh</span>
+          <div class="menu-emoji">🟩</div>
+          <h3>Rau Câu</h3>
+          <p>Mát lạnh thanh dịu, ngọt nhẹ – giải nhiệt ngay tức thì.</p>
+          <div class="menu-footer">
+            <span class="price">10.000đ</span>
+            <a href="https://zalo.me/0822202448" target="_blank" class="btn-order">🛒 Đặt ngay</a>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <span class="menu-tag">Béo mềm</span>
+          <div class="menu-emoji">🍮</div>
+          <h3>Bánh Flan</h3>
+          <p>Béo mềm thơm ngậy, tan ngay trên đầu lưỡi, ngon từng muỗng.</p>
+          <div class="menu-footer">
+            <span class="price">8.000đ</span>
+            <a href="https://zalo.me/0822202448" target="_blank" class="btn-order">🛒 Đặt ngay</a>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <span class="menu-tag">Thơm mát</span>
+          <div class="menu-emoji">🍈</div>
+          <h3>Trà Dưa Lưới</h3>
+          <p>Thơm mát tự nhiên từ dưa lưới tươi, giải nhiệt cực đỉnh.</p>
+          <div class="menu-footer">
+            <span class="price">25.000đ</span>
+            <a href="https://zalo.me/0822202448" target="_blank" class="btn-order">🛒 Đặt ngay</a>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <span class="menu-tag">Chua ngọt</span>
+          <div class="menu-emoji">🍋</div>
+          <h3>Trà Tắc</h3>
+          <p>Chua ngọt sảng khoái, uống vào là ghiền ngay – không thể dừng.</p>
+          <div class="menu-footer">
+            <span class="price">15.000đ</span>
+            <a href="https://zalo.me/0822202448" target="_blank" class="btn-order">🛒 Đặt ngay</a>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <span class="menu-tag">Nhân dày</span>
+          <div class="menu-emoji">🍱</div>
+          <h3>Kimbap</h3>
+          <p>Nhân đầy đặn hấp dẫn, cuốn chuẩn vị – khó cưỡng lắm lắm!</p>
+          <div class="menu-footer">
+            <span class="price">25.000đ – 30.000đ <small
+                style="font-size:0.7rem;color:var(--text-muted);font-family:Nunito">/ cuộn</small></span>
+            <a href="https://zalo.me/0822202448" target="_blank" class="btn-order">🛒 Đặt ngay</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ───── MISSION ───── -->
+  <section class="mission" id="mission">
+    <div class="container">
+      <p class="section-label">Sứ mệnh của chúng tôi</p>
+      <h2 class="section-title">Chúng tôi làm gì? ☀️</h2>
+      <div class="mission-grid">
+        <div class="mission-item">
+          <div class="icon">🥗</div>
+          <h4>Bán đồ ăn &amp; thức uống</h4>
+          <p>Cung cấp những món ăn, thức uống ngon miệng, sạch sẽ và an toàn.</p>
+        </div>
+        <div class="mission-item">
+          <div class="icon">📣</div>
+          <h4>Truyền thông thiện nguyện</h4>
+          <p>Lan toả tinh thần sẻ chia thông qua mạng xã hội, kết nối cộng đồng cùng chung tay hành động.</p>
+        </div>
+        <div class="mission-item">
+          <div class="icon">🤝</div>
+          <h4>Giao lưu với các em</h4>
+          <p>Tổ chức buổi giao lưu ý nghĩa tại Trường Khuyết Tật Thanh Tâm, mang niềm vui đến từng nụ cười.</p>
+        </div>
+      </div>
+      <p class="mission-quote">"Chỉ cần mỗi người góp một chút nắng, cuộc sống sẽ bớt đi rất nhiều ngày u ám." 💛</p>
+    </div>
+  </section>
+
+  <!-- ───── CONTACT ───── -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <p class="section-label">Liên hệ &amp; Đặt hàng</p>
+      <div class="contact-box">
+        <div>
+          <h2 class="section-title">Liên hệ ngay với chúng mình! ☀️</h2>
+          <p style="color:var(--text-mid);font-size:1rem;line-height:1.7;margin-bottom:2rem;">
+            Muốn đặt hàng, hợp tác hoặc đơn giản chỉ muốn hỏi thăm? Đừng ngại nhắn với nhóm nhé!
+          </p>
+          <div class="contact-info-list">
+            <div class="contact-info-item">
+              <span class="contact-icon">📱</span>
+              <div>
+                <div class="contact-label">Hotline / Zalo</div>
+                <div class="contact-val"><a href="tel:0822202448">0822 202 448</a></div>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <span class="contact-icon">📧</span>
+              <div>
+                <div class="contact-label">Gmail</div>
+                <div class="contact-val"><a href="mailto:motchutnang.ssg105@gmail.com">motchutnang.ssg105@gmail.com</a>
+                </div>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <span class="contact-icon">🏫</span>
+              <div>
+                <div class="contact-label">Địa điểm hỗ trợ</div>
+                <div class="contact-val">Trường Khuyết Tật Thanh Tâm</div>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <span class="contact-icon">🎓</span>
+              <div>
+                <div class="contact-label">Nhóm thực hiện</div>
+                <div class="contact-val">SE – FPT University TP.HCM</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-cta">
+          <div class="big-emoji">☀️</div>
+          <p>Cảm ơn bạn đã trở thành<br /><strong style="color:var(--gold);font-size:1.1rem;">một tia nắng
+              nhỏ</strong><br />của ai đó hôm nay! 🌸</p>
+          <a href="https://zalo.me/0822202448" target="_blank" class="btn-primary" style="margin-top:1.5rem;">💬 Nhắn
+            Zalo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───── FOOTER ───── -->
+  <footer>
+    <p>☀️ <strong>Một Chút Nắng</strong> – Dự án gây quỹ thiện nguyện</p>
+    <p>Nhóm sinh viên <strong>Software Engineering – Đại học FPT TP.HCM</strong></p>
+    <p style="margin-top:0.5rem;">Hỗ trợ <strong>Trường Khuyết Tật Thanh Tâm</strong> 💛 Made with love</p>
+  </footer>
+
+  <a href="#" class="back-top" title="Lên đầu trang">↑</a>
+
+</body>
+
+</html>
